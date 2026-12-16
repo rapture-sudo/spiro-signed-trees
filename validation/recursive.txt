@@ -1,0 +1,29 @@
+Exact audit of §§1–2. Both root parities and all feasible integer targets.
+Each run tests all k from 0 to t. An odd root represents an internal state.
+The first two rows also enumerate outcomes and walk every undirected path.
+
+family         trees   max n    even k     odd k  outcomes     pair checks
+plane 1-9      2,056       9    10,844    10,845    31,823       1,057,524
+rooted 10-11   2,561      11    16,048    16,526    54,119       2,837,025
+paths              6     129       230       233         0               0
+spiders           14     128       759       746         0               0
+caterpillars       5     141       314       295         0               0
+binary             5     255       403       342         0               0
+
+      28,598  Requested even-root targets, including inequality (1)
+      28,987  Requested odd-root targets
+      54,263  Targets cross-checked by full enumeration
+      85,942  Positive-probability outcomes walked
+   3,894,549  Unordered paths priced by direct walks
+      53,164  Even-root states including recursive calls
+      53,994  Odd-root states including recursive calls
+       2,533  Interior odd-root states with h < S
+      39,843  Interior odd-root states with h >= S
+      29,642  Splits with a forced sign
+      55,110  Positive-mass conditional checks at interior odd roots
+   2,320,095  Unconditional per-even-vertex checks
+   1,191,061  Conditional per-even-vertex checks
+      24,266  Outside vertices with positive conditional exception count
+
+States are memoized within each family. Counts across families may overlap.
+PASS. All exact equalities and bounds held in these finite tests.

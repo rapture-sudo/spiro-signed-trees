@@ -1,0 +1,268 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,top=0.96in,bottom=0.94in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,xcolor,fancyhdr,tikz}
+\definecolor{ink}{HTML}{142C41}
+\definecolor{accent}{HTML}{006D6C}
+\definecolor{muted}{HTML}{485F72}
+\definecolor{paper}{HTML}{ECF5F4}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+ pdftitle={The maximum of the minimum signed Wiener index on trees},
+ pdfauthor={AI-generated research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textsc{Extremal graph theory}\quad / \quad Signed trees}
+\fancyhead[R]{\small\color{accent}\textsc{Research draft}}
+\fancyfoot[L]{\small\color{muted}16 December 2026\qquad Revision 2\quad / \quad For independent review}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt minus 1pt}
+\newcommand{\sect}[2]{\par{\LARGE\bfseries\color{ink}\textcolor{accent}{#1}\hspace{.6em}#2\par}\vspace{2pt}}
+\newcommand{\partitle}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{W_*}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\boxnote}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\noindent
+\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\medskip}
+\newcommand{\eqn}[1]{\textup{(#1)}}
+\raggedbottom
+\linespread{1.095}
+\relpenalty=10000
+\binoppenalty=10000
+\emergencystretch=1.5em
+\begin{document}
+{\color{accent}\large\textsc{A proposed proof of the upper half of Spiro's Conjecture 6.4}\par}
+\vspace{3pt}
+{\color{ink}\fontsize{25}{29}\selectfont\bfseries
+The maximum of the minimum\\signed Wiener index on trees\par}
+\vspace{7pt}
+
+Give each edge of a tree \(T\) a sign \(+1\) or \(-1\). For two vertices \(u,v\), add the signs on their unique path, using the same sign in either direction, and take the absolute value. Write
+\[
+ W_\sigma(T)=\sum_{\{u,v\}\subseteq V(T),\,u\ne v}
+ \left|\sum_{e\in P(u,v)}\sigma(e)\right|,
+ \qquad \W(T)=\min_{\sigma}W_\sigma(T).
+\]
+Each unordered pair is counted once. Which tree makes this minimum largest?
+
+\boxnote{\textbf{\color{accent}Theorem.} For every integer \(n\ge5\),
+\[
+ \max_{|V(T)|=n}\W(T)=\left\lfloor\frac{7n^2-20n+24}{12}\right\rfloor .
+\]
+A balanced double star attains the maximum. For \(n\ge8\) it is the unique maximizer up to isomorphism. It consists of two adjacent centers with the remaining \(n-2\) vertices attached as leaves, split as evenly as possible between the two centers.}
+
+Spiro [1, p.~14] asks whether a double star maximizes \(\W\). His definition allows any two vertices meeting every edge. The adjacent-center tree above belongs to this class, so the theorem implies the upper half of his conjecture. Orden [2, Theorems 2--3] proved the formula on double stars and checked the upper bound for all trees through order 28. The order 29 in his title concerns the separate lower bound. Our argument uses no enumeration result.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.12, every node/.style={font=\small}]
+\foreach \x/\s in {-1/-1,1/1}{
+  \coordinate (c\x) at (\x,0);
+  \foreach \j/\y/\lab in {1/1.05/{+},2/.35/{-},3/-.35/{-},4/-1.05/{-}}{
+    \coordinate (l\x\j) at ({\x*2.9},\y);
+    \draw[draw=ink,thick] (c\x)-- node[pos=.68,fill=white,inner sep=.6pt] {$\lab$} (l\x\j);
+    \fill[ink] (l\x\j) circle(2.2pt);}
+}
+\draw[very thick,accent] (c-1) --node[above]{$+$} (c1);
+\fill[accent] (c-1) circle(3.4pt) (c1) circle(3.4pt);
+\end{tikzpicture}
+
+\parbox{0.96\linewidth}{\small\color{muted}\textbf{Ten vertices.} Each half costs \(4+6=10\). Pairs across the central edge cost \(1+2+2+16+2=23\). The total is \(43\), the sharp value at \(n=10\).}
+\end{center}
+
+\partitle{Idea of the proof.} A large branch may have to take both signs. We prescribe the \emph{expected} number of positive root paths and bound the internal cost by a quadratic in that target. The crucial random choice at an odd vertex makes this possible. Across a suitable edge, independence then gives exactly the quadratic that governs the double star, with explicit deductions. For trees without such an edge, alternating signs around a vertex or an edge suffice.
+
+\newpage
+\sect{1}{A signing lemma for a rooted tree}
+
+Call vertices even or odd according to depth from the original root. For integers \(t\ge0\), \(|d|\le t\) and \(d\equiv t\pmod 2\), put
+\[
+ \Phi(t,d)=\frac{t^2+d^2}{2}-t,\qquad m(t,d)=\frac{t-|d|}{2}.
+\]
+Among \(t\) signs of sum \(d\), these are twice the number of equal-sign pairs and the smaller of the two sign counts, respectively.
+
+\textbf{Lemma.} Suppose the rooted tree has \(x+1\) even vertices including its root, and \(y\) odd vertices. For any integer \(0\le k\le y\) there is a distribution on signings in which all even root paths sum to zero, all odd root paths sum to \(\pm1\), and the expected number of positive odd root paths is \(k\). Moreover
+\begin{equation}
+ \E W_\sigma\le x(x-1)+(x+1)y+2x\min(k,y-k)+\Phi(y,2k-y).
+ \tag{1}
+\end{equation}
+
+\textbf{Proof.} Assign a potential \(P=0\) at every even vertex and \(P\in\{-1,1\}\) at every odd one. The sign on an edge is the child's potential minus the parent's, used in either direction. Root paths telescope. For any \(i,j\) with lowest common ancestor \(b\), the path sum is \(P(i)+P(j)-2P(b)\). Thus a mixed pair (one even, one odd) costs one, except when \(b\) is odd and has potential opposite to the odd endpoint's. Then it costs three. Call this an \emph{exception} for the even endpoint.
+
+\partitle{Simultaneous induction.} Consider a descendant subtree, including its top vertex, with \(t\) odd vertices. Retain the original parities. For each admissible target \(d\) as above, we construct a distribution satisfying all three claims within this subtree.
+\begin{enumerate}
+\setlength\itemsep{0pt}
+\item The expected sum of its odd potentials is \(d\).
+\item The expected cost of all unordered pairs of odd vertices is at most \(\Phi(t,d)\).
+\item For \emph{each} even vertex, the expected number of exceptions with odd vertices of this subtree is at most \(m(t,d)\).
+\end{enumerate}
+Induct on the total number of vertices. A child subtree is smaller even if it contains all \(t\) odd vertices. When \(|d|=t\), assign a common sign to meet the target, with no assignment needed if \(t=0\). Each odd pair costs at most two and there are no exceptions. This gives the three claims since \(\Phi(t,\pm t)=t(t-1)\). This includes every \(t=0,1\) case. In what follows \(|d|<t\), so parity forces \(t\ge |d|+2\ge2\).
+
+\partitle{Even top vertex.} For children with odd counts \(t_i\), allocate \((t+d)/2\) positive targets in order, each time taking the smaller of \(t_i\) and the remaining count. If a child receives a partial allocation, nothing remains for later children. Hence at most one child needs randomization. With allocations \(k_i\), use targets \(d_i=2k_i-t_i\). They sum to \(d\).
+
+\newpage
+\sect{2}{The conditional estimates}
+
+For an even top vertex, odd endpoints in distinct children cost \(1+P(u)P(v)\). Since at most one child is random, their total across children \(i,j\) has expectation \(t_it_j+d_id_j\). The induction bounds give
+\[
+ \sum_i\Phi(t_i,d_i)+\sum_{i<j}(t_it_j+d_id_j)=\Phi(t,d).
+\]
+Only pairs inside one child can be exceptions. For each child, \(m(t_i,d_i)\le m(t,d)\) since both its positive and its negative target counts are bounded by their respective totals. The top vertex has no exceptions.
+
+\partitle{Odd top vertex.} Select a child with the largest odd count \(h\). Such a child exists since \(t\ge2\). Put \(S=t-h\), including the top vertex in the outside count. If \(h<S\), assign a common random sign of mean \(d/t\) to all odd vertices. There are no exceptions. Odd pairs spanning children or involving the top vertex cost zero. Pairs within children cost at most two apiece, giving
+\[
+ \sum_i t_i(t_i-1)\le(h-1)(t-1)\le(t/2-1)(t-1)\le t^2/2-t\le\Phi(t,d).
+\]
+Here \(\sum_i t_i=t-1\). For \(h\ge S\), set
+\begin{equation}
+ D=\max\{S+(t\bmod 2),\,|d|-S\}.
+ \tag{2}
+\end{equation}
+Both entries have parity \(h\) and are at most \(h\), since \(h-S\equiv t\pmod 2\) and \(h\ge S\). We have \(S\le D\), \(D-S\le |d|\), and \(S+D\ge |d|\). For the second inequality use \(|d|\ge1\) when \(t\) is odd.
+
+Give the \(S\) outside odd vertices a common sign \(s\) with \(\Pr(s=+1)=(1+d/(S+D))/2\). For each \(s\) of positive probability, invoke induction in the selected child with target \(sD\). The conditional expected sum of the odd potentials here is \(s(S+D)\). Averaging over \(s\) gives \(d\).
+
+For each outside odd vertex and inside odd vertex \(j\), the lowest common ancestor is the top vertex. Their cost is \(1-sP(j)\). Conditional on \(s\), the expected total over all odd pairs is at most
+\begin{align*}
+ S(S-1)+\Phi(h,sD)+S(h-D)
+ &=\Phi(t,d)+\frac{(D-S)^2-d^2}{2}\le\Phi(t,d).
+\end{align*}
+For a fixed even vertex inside the selected child, no outside odd vertex can cause an exception. Induction bounds its conditional expected count by \((h-D)/2\). For an even vertex outside, only inside odd vertices with potential \(-s\) can cause exceptions. Their conditional expected number is also \((h-D)/2\). In both cases this is at most \(m(t,d)\) since \(S+D\ge |d|\). Averaging proves the remaining claims.
+
+\partitle{Whole tree.} Take \(t=y,d=2k-y\). Even pairs cost at most two, and those involving the original root cost zero, giving \(x(x-1)\) at most. The root has no exceptions, so the mixed cost is at most \((x+1)y+2x\min(k,y-k)\) in expectation. Adding the odd-pair bound proves (1).\done
+
+\newpage
+\sect{3}{Cutting at an edge}
+
+Throughout the rest of the proof write
+\[
+ r=\frac{n-1}{3},\qquad F=\frac{7n^2-20n+24}{12},\qquad M=\lfloor F\rfloor .
+\]
+It suffices to produce an expected cost at most \(F\), since some signing costs no more than the expectation and every cost is integral. A bound of \(F-1\) proves strictness.
+
+Delete an edge \(uv\) and root the resulting trees at \(u\) and \(v\). Count vertices according to their distances from their own root.
+\[
+\begin{array}{c|cc}
+  &\text{even, including root}&\text{odd}\\ \hline
+ u\text{ side}&x+1&y\\
+ v\text{ side}&z+1&w
+\end{array}
+\qquad x+y+z+w=n-2 .
+\]
+Give \(uv\) sign \(+1\). Apply the lemma independently on the two sides, with target positive counts \(p\) and \(q\). Use \(p\) in place of \(\min(p,y-p)\) in (1), and similarly for \(q\). Thus the first side costs at most
+\[
+ L(x,y,p)=x(x-1)+(x+1)y+2xp+\Phi(y,2p-y)
+\]
+in expectation. For a pair across the cut the path sum is one plus the two potentials. The expected cost of all such pairs is
+\[
+ C=(x+1)(z+1)+2(x+1)q+2(z+1)p+yw+2pq.
+\]
+In particular, two odd endpoints cost three if both are positive and one otherwise. Independence is used only between the sides in this calculation.
+
+Put \(U=p-(y-r)\) and \(V=q-(w-r)\). Completing the square gives
+\begin{align}
+ \E W_\sigma &\le L(x,y,p)+L(z,w,q)+C \notag\\
+ &=F-\frac23-2(x+z)-2xz-\frac{(y+z-w-x)^2}{4}
+       +2(U^2+UV+V^2). \tag{3}
+\end{align}
+
+\partitle{When both \(y,w\ge r\).} Round \(y-r,w-r\) to their nearest integers to get \(p,q\). These targets are in \([0,y]\) and \([0,w]\). Both errors have absolute value at most \(1/3\), so the last term is at most \(2/3\). This proves \(\W(T)\le M\). If \(x+z>0\), the bound is strict. Otherwise there are only leaves off the two centers, and the bound is strict if \(|y-w|\ge2\).
+
+\partitle{Sharpness.} For the balanced double star, negate every edge sign if necessary to make its central edge positive. For each signing let \(p,q\) now be the actual numbers of positive leaf edges. With \(x=z=0\), the right side of (3) is the \emph{exact} cost, by direct counting. Since \(|y-w|\le1\) and \(2(U^2+UV+V^2)=U^2+V^2+(U+V)^2\ge0\), every signing costs at least \(F-2/3-1/4>F-1\), hence at least \(M\). This lower bound uses actual leaf counts and needs no condition on \(y,w\). In particular it applies at \(n=5\), where the upper bound follows in Section 4.
+
+\newpage
+\sect{4}{Unequal color classes and the choice of root}
+
+Let \(A,B\) be the two classes of the bipartition, of sizes \(a,b\). In an alternating signing about a root, each branch starts with an independently chosen sign and alternates thereafter by depth. Even root paths then sum to zero, odd ones to the branch sign. Opposite classes cost one per pair, and same-class pairs cost at most two. Two even vertices in different branches cost zero, as do two odd vertices in branches of opposite initial signs.
+
+\partitle{A class larger than \(2r\).} By symmetry take \(a>2r\), so \(b\le(n+1)/3\) by integrality. If \(b=1\), split the star's edges as evenly as possible. The cost is \(\lceil(n-1)^2/2\rceil\). It equals \(M\) for \(n=5,6,7\), and for \(n\ge8\) the gap below \(F\) is at least \((n-2)(n-6)/12\ge1\).
+
+For \(b\ge2\), root at a vertex minimizing the sum of ordinary distances to \(A\). Then the number \(a_i\) of vertices of \(A\) in each branch is at most \(a/2\), because moving one edge into that branch changes the distance sum by \((a-a_i)-a_i=a-2a_i\ge0\). Here \(a\ge3\), and \(a\ge5\) if \(n\ge8\).
+
+\textbf{Root in \(A\).} Alternate with one common initial sign. Then
+\begin{align*}
+ W_\sigma &\le ab+\sum_i a_i(a_i-1)+b(b-1)\\
+ &\le nb+\frac{a(a-1)}{2}-n+1-J .
+\end{align*}
+Here \(J=\left\lfloor (a-1)/2\right\rfloor\). Move units from smaller to larger positive entries up to the cap \(\lfloor a/2\rfloor\). Each move increases the sum of squares. Since the total is \(a-1\), this gives
+\[
+ \sum_i a_i^2\le \lfloor a/2\rfloor^2+J^2=\frac{a(a-1)}2-J .
+\]
+Now \(nb+a(a-1)/2\) increases in \(b\) with \(a=n-b\). Substituting \(b=(n+1)/3\) there gives a gap below \(F\) of at least
+\[
+ (n-8)^2/36+J-1 .
+\]
+This is nonnegative since \(J\ge1\). For \(n\ge8\), we have \(a\ge5\) and \(J\ge2\).
+
+\textbf{Root in \(B\).} Select branches of total \(A\)-weight \(s\in[a/3,2a/3]\). Use a single branch of weight at least \(a/3\) if one exists, or accumulate smaller ones up to the first crossing of \(a/3\). Set initial signs opposite on the two groups. Then
+\[
+ W_\sigma\le ab+(b-1)(b-2)+s^2+(a-s)^2-a
+ \le nb+5a^2/9-n-2b+2 .
+\]
+With \(a=n-b\) the last expression is convex in \(b\), so its maximum occurs at an endpoint of \([2,(n+1)/3]\). Subtracting its endpoint values from \(F\) gives the respective gaps \((n-8)^2/36\) and \((n-14)^2/324\).
+
+For strictness when \(n\ge8\), if any branch contains two or more vertices of \(A\), its first vertex and any deeper \(A\) vertex in that branch cost zero instead of two. Otherwise all \(a_i=1\), so take \(s=\lfloor a/2\rfloor\), saving at least \(a^2/18-1/2\) over \(5a^2/9\). This is at least one for \(a\ge6\). For \(a=5\) the only case is \(n=8,b=3\), giving \(W_\sigma\le25<26=M\).
+
+\newpage
+\sect{5}{When both classes have size at most \(2r\)}
+
+It remains to handle \(a,b\le2r\) when no edge meets the condition \(y,w\ge r\) of Section 3. At a vertex, call a component left by its deletion large if it contains more than \(r\) vertices of at least one class. If every vertex sees a large component, direct one arrow from each vertex toward one such component. Following arrows eventually gives a directed cycle, necessarily two opposite arrows on one edge of the tree.
+
+\partitle{Two opposite arrows.} Each side of that edge contains more than \(r\) vertices of some class. These classes must differ, as each has total at most \(2r\). Label the endpoints \(u\in A,v\in B\). If the \(u\) side contained more than \(r\) vertices of \(B\) and the \(v\) side more than \(r\) of \(A\), Section 3 would apply. Hence in its notation \(x+1>r\) and \(z+1>r\).
+
+Let \(k=\lfloor r\rfloor\). In the branches off \(u\) away from \(v\), let \(x_i\) count vertices of \(A\). Each \(x_i\le k\). Otherwise the edge to that branch would have more than \(r\) odd vertices on the branch side (its root is in \(B\)) and more than \(r\) on the other side (which contains the \(B\) vertices on the \(v\) side). Likewise the counts \(z_j\) of \(B\) off \(v\) are at most \(k\).
+
+Give \(uv\) sign \(+1\), start each branch off \(u,v\) with \(-1\), and alternate outward. Among pairs across the cut, same-class pairs cost zero and opposite-class pairs cost one. Within each side use the alternating estimates of Section 4. Thus
+\begin{align*}
+ W_\sigma &\le ab-(n-2)+\sum_i x_i^2+\sum_j z_j^2+y^2+w^2\\
+ &\le n^2/4-(n-2)+2k^2+(n-2-2k)^2 .
+\end{align*}
+Indeed \(x,z\ge k\), and concentration up to the cap gives \(\sum x_i^2\le k^2+(x-k)^2\) and similarly for \(z\). Bound the four remaining squares by the square of their sum. Writing \(n-1=3k+\ell\) with \(\ell\in\{0,1,2\}\), the gap below \(F\) is \(2k-4/3\) for \(\ell=0\) and \(2k\) otherwise. When \(\ell=0\), \(k\ge2\) as \(n\ge5\), so the gap is at least \(8/3\). Otherwise it is at least two.
+
+\partitle{A vertex with no large component.} The only remaining possibility is a root with every branch containing at most \(r\) vertices of each class. Write \(e_i,o_i\) for the numbers of even and odd vertices in its branches, measured from the root. Set
+\[
+ u=\sum e_i,\qquad v=\sum o_i=3r-u,\qquad r\le u\le2r-1 .
+\]
+Here \(u+1,v\) are the class sizes. Choose initial signs \(s_i\) and alternate within branches. Write \(\Delta=|\sum s_i o_i|\). The total cost is bounded by
+\[
+ (u+1)v+\sum_i e_i(e_i-1)+(v^2+\Delta^2)/2-v .
+\]
+The term \((v^2+\Delta^2)/2-v\) bounds the odd pairs by twice the number with matching initial signs. The next step is to bound \(\Delta\) and \(\sum_i e_i^2\) together.
+
+\newpage
+\sect{6}{Balancing the branches}
+
+Write \(G=W_\sigma-\binom n2+n/2\) and \(H=F-\binom n2+n/2\). The previous estimate gives
+\begin{equation}
+ G\le\sum_i e_i^2-\frac{(u+1)^2}{2}+\frac{\Delta^2}{2}+1,
+ \qquad H=\frac{3r^2}{4}-\frac{3r}{2}+\frac{17}{12}.
+ \tag{4}
+\end{equation}
+We can achieve \(\Delta\le\max\{u-r,v/3\}\). If some \(o_i>2v/3\), sign it against all others, giving \(\Delta=2o_i-v\le2r-v=u-r\). Otherwise select a group of weight in \([v/3,2v/3]\) by the procedure of Section 4, and sign it against the rest.
+
+\partitle{If \(u>r\).} Integrality gives \(u\ge r+1/3\). Filling to the cap gives \(\sum e_i^2\le r^2+(u-r)^2\) since \(u\le2r\). Thus
+\[
+ G\le r^2+(u-r)^2-\frac{(u+1)^2}{2}
+        +\frac12\max\{(u-r)^2,(3r-u)^2/9\}+1 .
+\]
+The first two terms involving \(u\) have combined second derivative one. The maximum of two convex functions is convex. At the two endpoints of the enlarged interval \([r+1/3,2r]\) the corresponding lower bounds for \(H-G\) are respectively
+\[
+ \frac{(r-5/3)^2}{36}+\frac{10}{9},
+ \qquad \frac{r^2}{4}+\frac r2+\frac{11}{12}.
+\]
+The first is at least \(10/9\). In the second, \(r/2+11/12\ge 2/3+11/12>1\).
+
+\partitle{If \(u=r\).} Now \(r\) is an integer at least two and \(v=2r\). If two or more \(e_i\) are positive, then \(\sum e_i^2\le(r-1)^2+1\). Using \(\Delta\le2r/3\) in (4) gives
+\[
+ H-G\ge r^2/36+3r/2-13/12>1 .
+\]
+If only one \(e_i\) is positive, it equals \(r\). Cut the first edge of that branch. Inside the branch, the new root is one step from the old root, so its odd count is \(e_i=r\). On the other side the odd count is \(v-o_i=2r-o_i\ge r\). This edge meets the condition of Section 3, contrary to the assumption of Section 5. Thus this last subcase cannot arise here.
+
+Thus every case gives \(\W(T)\le M\). For \(n\ge8\) equality requires the balanced double star by Section 3, which also gives the matching lower bound for all \(n\ge5\).\done
+
+\medskip\hrule\smallskip
+{\small
+\textbf{\color{accent}References}\par
+[1] S. Spiro, \emph{The Wiener index of signed graphs}, Conjecture 6.4, \href{https://arxiv.org/abs/2106.11869v1}{arXiv:2106.11869v1} (2021).\par
+[2] T. S. Orden, \emph{Spiro's lower bound for the signed Wiener index of trees holds exactly up to 29 vertices}, Theorems 2--3 and Section 6, \href{https://aixiv.online/abs/2612.05118}{aiXiv:2612.05118v1} (15 December 2026). See the \href{https://doi.org/10.5281/zenodo.24095621}{Zenodo data, v1}.\par
+\textbf{\color{accent}Status.} AI-generated research draft for independent review. The proof uses no computational assumptions. The accompanying validation archive contains the source, programs, test logs and scope of the checks.}
+\end{document}

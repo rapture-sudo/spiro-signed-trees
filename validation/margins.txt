@@ -1,0 +1,4 @@
+Class-size pairs including stars: 26597
+Opposite-arrow margins: 395
+Small-branch bounds including both boundary cases: 26332
+PASS

@@ -1,0 +1,6 @@
+name = "spiro"
+version = "0.1.0"
+defaultTargets = ["Spiro"]
+
+[[lean_lib]]
+name = "Spiro"

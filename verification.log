@@ -1,0 +1,211 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+✔ [2/40] Built Spiro.Trees (990ms)
+✔ [3/40] Built Spiro.Packing (2.4s)
+✔ [4/40] Built Spiro.Cut (2.6s)
+✔ [5/40] Built Spiro.Paths (1.9s)
+✔ [6/40] Built Spiro.Cross (1.2s)
+✔ [7/40] Built Spiro.Split (4.0s)
+✔ [8/40] Built Spiro.Stars (696ms)
+✔ [9/40] Built Spiro.Minimum (526ms)
+✔ [10/40] Built Spiro.Side (793ms)
+✔ [11/40] Built Spiro.Margins (5.3s)
+✔ [12/40] Built Spiro.Alternating (1.9s)
+✔ [13/40] Built Spiro.Reorder (625ms)
+✔ [14/40] Built Spiro.Support (353ms)
+✔ [15/40] Built Spiro.GroupBounds (1.0s)
+✔ [16/40] Built Spiro.Shape (465ms)
+✔ [17/40] Built Spiro.Light (752ms)
+✔ [18/40] Built Spiro.HeavyBudget (1.7s)
+✔ [19/40] Built Spiro.Even (1.5s)
+✔ [20/40] Built Spiro.Cases (1.4s)
+✔ [21/40] Built Spiro.Isomorphism (832ms)
+✔ [22/40] Built Spiro.Descent (416ms)
+✔ [23/40] Built Spiro.Centroid (572ms)
+✔ [24/40] Built Spiro.Graph (687ms)
+✔ [25/40] Built Spiro.Heavy (1.0s)
+✔ [26/40] Built Spiro.Walks (520ms)
+✔ [27/40] Built Spiro.Center (513ms)
+✔ [28/40] Built Spiro.Converse (532ms)
+✔ [29/40] Built Spiro.Rooted (686ms)
+✔ [30/40] Built Spiro.Edges (568ms)
+✔ [31/40] Built Spiro.Opposite (557ms)
+✔ [32/40] Built Spiro.Trail (605ms)
+✔ [33/40] Built Spiro.Invariance (651ms)
+✔ [34/40] Built Spiro.Extremal (10s)
+✔ [35/40] Built Spiro.Unequal (519ms)
+✔ [36/40] Built Spiro.Main (389ms)
+✔ [37/40] Built Spiro.Conjecture (731ms)
+✔ [38/40] Built Spiro.Result (945ms)
+✔ [39/40] Built Spiro (347ms)
+Build completed successfully (40 jobs).
+def Spiro.target : Int → Int :=
+fun n => (7 * n * n - 20 * n + 24) / 12
+def Spiro.IsDoubleStar : Tree → Prop :=
+fun t => ∃ x y, ∀ (u v : Paths.Vertex t), Adj t u v → u = x ∨ v = x ∨ u = y ∨ v = y
+def Spiro.Paths.wiener : (t : Tree) → (Paths.Edge t → Bool) → Int :=
+fun t f => Paths.pairSum (fun v w => absI (List.map (fun e => sign (f e)) (Paths.route t v w)).sum) (Paths.vertices t)
+def Spiro.Graph.Code : {α : Type} → List α → (α → α → Prop) → Tree → Prop :=
+fun {α} V E t =>
+  t.size = V.length ∧
+    ∃ f,
+      (∀ (u v : Paths.Vertex t), f u = f v → u = v) ∧
+        (∀ (y : α), y ∈ V ↔ ∃ v, f v = y) ∧ ∀ (u v : Paths.Vertex t), Adj t u v ↔ E (f u) (f v)
+def Spiro.Graph.HasIndex : {α : Type} → List α → (α → α → Prop) → Int → Prop :=
+fun {α} V E m => ∃ t, Graph.Code V E t ∧ Wstar t = m
+Spiro.spiro_upper (t : Tree) : ∃ d, d.size = t.size ∧ IsDoubleStar d ∧ Wstar t ≤ Wstar d
+Spiro.sharp_maximum (n : Nat) (hn : 5 ≤ n) :
+  ∃ d, d.size = n ∧ IsDoubleStar d ∧ Wstar d = target ↑n ∧ ∀ (t : Tree), t.size = n → Wstar t ≤ Wstar d
+Spiro.sharp_upper (t : Tree) (hn : 5 ≤ t.size) :
+  Wstar t ≤ target ↑t.size ∧
+    (8 ≤ t.size →
+      Wstar t = target ↑t.size → ∃ y w, y + w + 2 = t.size ∧ y ≤ w + 1 ∧ w ≤ y + 1 ∧ Isomorphic t (doubleStar y w))
+Spiro.equality_iff (t : Tree) (hn : 8 ≤ t.size) : Wstar t = target ↑t.size ↔ Isomorphic t (balanced t.size)
+Spiro.Graph.spiro_upper {α : Type} (V : List α) (E : α → α → Prop) (hne : V ≠ []) (hnd : V.Nodup)
+  (hs : ∀ (u v : α), E u v → E v u) (hi : ∀ (u : α), ¬E u u) (hc : Graph.Connected V E) (ha : Graph.Acyclic V E) :
+  ∃ m, Graph.HasIndex V E m ∧ ∃ d, d.size = V.length ∧ IsDoubleStar d ∧ m ≤ Wstar d
+Spiro.Graph.sharp {α : Type} (V : List α) (E : α → α → Prop) (hn : 5 ≤ V.length) (hnd : V.Nodup)
+  (hs : ∀ (u v : α), E u v → E v u) (hi : ∀ (u : α), ¬E u u) (hc : Graph.Connected V E) (ha : Graph.Acyclic V E) :
+  ∃ m,
+    Graph.HasIndex V E m ∧
+      m ≤ target ↑V.length ∧ (8 ≤ V.length → (m = target ↑V.length ↔ Graph.Code V E (balanced V.length)))
+'Spiro.spiro_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.sharp_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.balanced_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Graph.spiro_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Graph.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Graph.HasIndex.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Graph.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Graph.code_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Graph.code_acyclic' depends on axioms: [propext, Quot.sound]
+'Spiro.Isomorphic.Wstar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Paths.vertices_complete' depends on axioms: [propext, Quot.sound]
+'Spiro.Paths.vertices_nodup' depends on axioms: [propext, Quot.sound]
+'Spiro.Paths.vertices_length' depends on axioms: [propext]
+'Spiro.Paths.cost_eq_pairs' depends on axioms: [propext, Quot.sound]
+'Spiro.Paths.of_to' depends on axioms: [propext]
+'Spiro.Paths.to_of' depends on axioms: [Quot.sound]
+'Spiro.Paths.Wstar_edge_minimum' depends on axioms: [propext, Quot.sound]
+'Spiro.Paths.twice_wiener' depends on axioms: [propext, Quot.sound]
+'Spiro.Paths.dist_trail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Paths.endpoints_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Paths.edge_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.route_trail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Walk.eq_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.balanced_star_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.upper_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.cut_signing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.cases_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+43
+41
+[8, 13, 18, 26, 34, 43, 54, 66, 78]
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.odd._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.even._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.oddBranches._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.alternate._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.branchSigning._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.evenBranches._unsafe_rec
+Replayed Spiro.Alternating (103 declarations)
+Replayed Spiro.Cases (43 declarations)
+Replayed Spiro (0 declarations)
+Checked 146 declarations including 121 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 6.
+Kernel replay passed.
+Replayed Spiro.Center (10 declarations)
+Replayed Spiro.Centroid (25 declarations)
+Replayed Spiro.Conjecture (33 declarations)
+Checked 68 declarations including 59 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 0.
+Kernel replay passed.
+Replayed Spiro.Cut (40 declarations)
+Replayed Spiro.Cross (33 declarations)
+Replayed Spiro.Converse (3 declarations)
+Checked 76 declarations including 66 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 0.
+Kernel replay passed.
+Replayed Spiro.Even (34 declarations)
+Replayed Spiro.Descent (5 declarations)
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.endpoints._unsafe_rec
+Replayed Spiro.Edges (30 declarations)
+Checked 69 declarations including 59 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 1.
+Kernel replay passed.
+Replayed Spiro.GroupBounds (39 declarations)
+Replayed Spiro.Extremal (27 declarations)
+Replayed Spiro.Graph (22 declarations)
+Checked 88 declarations including 78 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 0.
+Kernel replay passed.
+Replayed Spiro.HeavyBudget (22 declarations)
+Replayed Spiro.Heavy (26 declarations)
+Replayed Spiro.Invariance (33 declarations)
+Checked 81 declarations including 65 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 0.
+Kernel replay passed.
+Replayed Spiro.Light (19 declarations)
+  Excluded from logic replay by Lean.Replay: Spiro.root._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Adj._unsafe_rec
+Replayed Spiro.Isomorphism (87 declarations)
+Replayed Spiro.Main (10 declarations)
+Checked 116 declarations including 84 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 2.
+Kernel replay passed.
+Replayed Spiro.Margins (86 declarations)
+Replayed Spiro.Opposite (5 declarations)
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.ofEdges._unsafe_rec
+  Excluded from logic replay by Lean.Replay: _private.Spiro.Minimum.0.Spiro.optimizer._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.toEdges._unsafe_rec
+Replayed Spiro.Minimum (60 declarations)
+Checked 151 declarations including 110 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 3.
+Kernel replay passed.
+Replayed Spiro.Packing (64 declarations)
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.children._unsafe_rec
+Replayed Spiro.Reorder (27 declarations)
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.Edge._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.pairSum._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.Vertex._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.fromRoot._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.vertices._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.side._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.route._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.value._unsafe_rec
+Replayed Spiro.Paths (137 declarations)
+Checked 228 declarations including 185 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 9.
+Kernel replay passed.
+Replayed Spiro.Shape (54 declarations)
+Replayed Spiro.Rooted (28 declarations)
+Replayed Spiro.Result (26 declarations)
+Checked 108 declarations including 67 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 0.
+Kernel replay passed.
+Replayed Spiro.Side (21 declarations)
+  Excluded from logic replay by Lean.Replay: Spiro.Split.mergedBudget._unsafe_rec
+Replayed Spiro.Split (122 declarations)
+Replayed Spiro.Stars (31 declarations)
+Checked 174 declarations including 156 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 1.
+Kernel replay passed.
+  Excluded from logic replay by Lean.Replay: Spiro.star._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Signing._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.size._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.paths._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.instDecidableEqTree.decEq._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.across._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.row._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.cost._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.instReprTree.repr._unsafe_rec
+Replayed Spiro.Trees (80 declarations)
+Replayed Spiro.Support (4 declarations)
+Replayed Spiro.Trail (5 declarations)
+Checked 89 declarations including 33 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 9.
+Kernel replay passed.
+Replayed Spiro.Unequal (14 declarations)
+Replayed Spiro.Walks (29 declarations)
+Checked 43 declarations including 32 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 0.
+Kernel replay passed.

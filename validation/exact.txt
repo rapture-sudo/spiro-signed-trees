@@ -1,0 +1,19 @@
+n  shapes  signings  maximum  maximizers  rooted_shapes  target_counts  potential_vectors
+1 1 0 - - 1 1 1
+2 1 0 - - 1 2 2
+3 1 0 - - 2 5 6
+4 2 0 - - 4 12 18
+5 3 48 8 2 9 31 58
+6 6 192 13 2 20 79 190
+7 11 704 18 3 48 212 654
+8 23 2944 26 1 115 566 2290
+9 47 12032 34 1 286 1547 8242
+10 106 54272 43 1 719 4249 30174
+11 235 240640 54 1 1842 11799 112350
+12 551 1128448 66 1 4766 32910 423258
+13 1301 5328896 78 1 12486 92437 1613906
+Totals (free trees and signings from 5, rooted checks from 1): 2283 6768176 20299 143850 2191149
+Double stars with 0 to 4 leaves on each side, central edge positive: 944
+New seeded recursive trees for the lower convex envelope, n=3..15: 3000
+New seeded trees for the alternating estimate, n=3..85: 4000
+PASS

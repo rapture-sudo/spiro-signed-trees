@@ -1,0 +1,14 @@
+5 3
+6 6
+7 11
+8 23
+9 47
+10 106
+11 235
+12 551
+13 1301
+14 3159
+15 7741
+All shapes: 13183 {'majority_other': 1781, 'majority_same': 983, 'cut': 625, 'small_branches': 9350, 'opposed_arrows': 444}
+Seeded examples: 600 {'small_branches': 332, 'majority_other': 73, 'cut': 159, 'majority_same': 35, 'opposed_arrows': 1}
+PASS

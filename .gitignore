@@ -1,0 +1,10 @@
+.lake/
+*.olean
+*.ilean
+*.olean.*
+.venv/
+__pycache__/
+*.pyc
+paper/*.aux
+paper/*.log
+paper/*.out

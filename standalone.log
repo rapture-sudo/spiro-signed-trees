@@ -1,0 +1,48 @@
+'Spiro.spiro_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.sharp_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Graph.spiro_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spiro.Graph.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m35.435s
+user	1m2.993s
+sys	0m2.171s
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.odd._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.star._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.ofEdges._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.Edge._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Signing._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.size._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.pairSum._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.paths._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.Vertex._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.fromRoot._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.vertices._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.across._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.instDecidableEqTree.decEq._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.even._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.root._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.row._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.side._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.oddBranches._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.children._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.cost._unsafe_rec
+  Excluded from logic replay by Lean.Replay: _private.SpiroStandalone.0.Spiro.optimizer._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.toEdges._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.alternate._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.branchSigning._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Adj._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.endpoints._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.instReprTree.repr._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Tree.evenBranches._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Split.mergedBudget._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.route._unsafe_rec
+  Excluded from logic replay by Lean.Replay: Spiro.Paths.value._unsafe_rec
+Replayed SpiroStandalone (1362 declarations)
+Checked 1362 declarations including 1066 theorem declarations.
+Lean.Replay exclusions (unsafe or partial compiler declarations): 31.
+Kernel replay passed.
+
+real	0m18.984s
+user	0m17.627s
+sys	0m1.270s
